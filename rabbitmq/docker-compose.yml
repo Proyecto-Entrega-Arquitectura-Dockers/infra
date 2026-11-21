@@ -1,0 +1,16 @@
+# Máquina 10.43.98.208. Si el RabbitMQ de apt está activo: sudo systemctl stop rabbitmq-server
+services:
+  rabbitmq:
+    image: rabbitmq:4-management      # si no baja: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: adminclientes
+      RABBITMQ_DEFAULT_PASS: adminclientes123
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    restart: unless-stopped
+volumes:
+  rabbitmq-data:
